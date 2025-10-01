@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ronewa's Lens - Ordinary Magic Photo Diary</title>
+    <!-- Dancing Script Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet" />
+    <style>
+        /* === RESET & COLORS === */
+        :root {
+            --coral: #FF6F61;
+            --peach: #FFD6A5;
+            --deep-navy: #1A1A40;
+            --off-white: #f9f7f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--deep-navy);
+        }
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.2rem; }
+        p { margin-bottom: 1rem; font-size: 1rem; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.25rem;
+            color: #555;
+        }
+
+        /* === BUTTONS === */
+        .btn-primary {
+            background-color: var(--coral);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(255, 111, 97, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #ff5a47;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 111, 97, 0.4);
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-link {
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--coral);
+        }
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .menu-icon {
+            width: 25px;
+            height: 3px;
+            background-color: var(--deep-navy);
+            border-radius: 2px;
+        }
+
+        /* === HERO === */
+        .hero-section {
+            min-height: 80vh; /* Default for larger screens */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px;
+        }
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(26, 26, 64, 0.4), rgba(26, 26, 64, 0.7));
+            z-index: -1;
+        }
+        .hero-content {
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* === SCRAPBOOK PREVIEW === */
+        .scrapbook-preview {
+            margin-top: 4rem;
+            padding: 4rem 0;
+            width: 100%;
+            background-color: #fff;
+        }
+        .scrapbook-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .scrapbook-item {
+            position: relative;
+            width: 220px;
+            background: #fff;
+            border: 6px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease, box-shadow 0.3s ease;
+        }
+        .scrapbook-item:hover {
+            transform: scale(1.08) !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+        .scrapbook-item img {
+            width: 100%;
+            display: block;
+            border-radius: 4px;
+        }
+        .caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            color: var(--coral);
+            text-align: center;
+            padding: 0.6rem 0;
+            margin: 0;
+        }
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 60px;
+            height: 15px;
+            background: var(--peach);
+            transform: translateX(-50%) rotate(-5deg);
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* === GALLERY === */
+        .gallery-section {
+            padding: 6rem 0;
+            background-color: var(--off-white);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-info {
+            padding: 1.5rem;
+        }
+        .gallery-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--deep-navy);
+        }
+        .gallery-category {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* === ABOUT === */
+        .about-section {
+            padding: 6rem 0;
+            background-color: #fff;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text {
+            padding-right: 2rem;
+        }
+        .about-paragraph {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        .interests-title {
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        .interests-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .interest-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: var(--peach);
+            border-radius: 8px;
+            color: var(--deep-navy);
+            font-weight: 500;
+        }
+        .interest-item:hover {
+            background-color: #ffc88c;
+        }
+        .about-image {
+            text-align: center;
+        }
+        .about-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(26, 26, 64, 0.15);
+        }
+
+        /* === CONTACT === */
+        .contact-section {
+            padding: 6rem 0;
+            background-color: var(--off-white);
+        }
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(26, 26, 64, 0.1);
+        }
+        .form-success {
+            text-align: center;
+            padding: 3rem;
+        }
+        .form-success .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--coral);
+        }
+        .form-success h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-navy);
+        }
+        .hidden {
+            display: none;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--coral);
+            box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.2);
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background-color: var(--deep-navy);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--peach);
+        }
+        .footer-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--peach);
+        }
+        .footer-about p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .social-links,
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .social-link,
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            font-size: 1rem;
+        }
+        .social-link:hover,
+        .footer-link:hover {
+            color: var(--coral);
+        }
+        .social-icon {
+            font-size: 1.2rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 992px) {
+            .about-content { grid-template-columns: 1fr; gap: 3rem; }
+            .about-text { padding-right: 0; }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(255, 255, 255, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                z-index: 100;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: flex; }
+            .hero-title { font-size: 2.5rem; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .interests-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2rem; }
+            .section-title { font-size: 1.75rem; }
+            .about-image img { width: 250px; height: 250px; }
+            .contact-form-container { padding: 2rem 1.5rem; }
+            .scrapbook-item { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed-top">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">Ronewa's Lens</div>
+                <div class="nav-links" id="navLinks">
+                    <button class="nav-link" data-section="home">Home</button>
+                    <button class="nav-link" data-section="gallery">Gallery</button>
+                    <button class="nav-link" data-section="about">About</button>
+                    <button class="nav-link" data-section="contact">Contact</button>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span class="menu-icon"></span>
+                    <span class="menu-icon"></span>
+                    <span class="menu-icon"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="hero-slider">
+        <div class="slide active" style="background-image: url('https://images.pexels.com/photos/33308501/pexels-photo-33308501.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        <div class="slide" style="background-image: url('https://images.pexels.com/photos/33408758/pexels-photo-33408758.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        <div class="slide" style="background-image: url('https://images.pexels.com/photos/33307969/pexels-photo-33307969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+    </div> 
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title">Ordinary magic photo diary</h1>
+        <p class="hero-subtitle">Howzit, I'm Ronewa. I share moments through my lens</p>
+        <button class="btn-primary" id="viewGalleryBtn">View Gallery</button>
+    </div>
+</section>
+
+    <!-- Scrapbook Preview Section -->
+    <section class="scrapbook-preview">
+        <div class="container">
+            <h2 class="section-title">Recent Shots</h2>
+            <div class="scrapbook-grid" id="scrapbookPreviewGrid"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Through My Eyes</h2>
+            <p class="section-subtitle">Moments I Keep</p>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="about-paragraph">
+                        I'm a self-taught photographer with an eye for moments most people overlook the stillness in a crowded street, 
+                        the way light brushes across a wall, the small gestures that reveal big emotions. My work blends candid feeling 
+                        with a sense of order, capturing life as it is while shaping it into clean, thoughtful compositions.
+                    </p>
+                    <p class="about-paragraph">
+                        Outside the lens, I'm curious and creative, balancing my love for storytelling, visuals, and technology. 
+                        Whether through photos, words, or code, I'm always exploring new ways to document and share the poetry hidden in everyday life.
+                    </p>
+                    
+                    <h3 class="interests-title">Interests</h3>
+                    <div class="interests-grid">
+                        <div class="interest-item">📸 Street & Travel Photography</div>
+                        <div class="interest-item">📚 Museums & libraries</div>
+                        <div class="interest-item">📱 Social media curation</div>
+                        <div class="interest-item">💐 Sunset & flowers</div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/users/avatars/2154596575/ronewa-plamer-masindi-837.jpeg?auto=compress&fit=crop&h=130&w=130&dpr=1" alt="Ronewa Plamer Masindi">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form-container">
+                <div id="formSuccess" class="form-success hidden">
+                    <div class="success-icon">💌</div>
+                    <h3>Thank you for your message!</h3>
+                    <p>I'll get back to you as soon as possible.</p>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or just say hello..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3 class="footer-title">Ronewa's Lens</h3>
+                    <p>Capturing the poetry hidden in everyday life, one frame at a time.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-subtitle">Connect With Me</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/ronycanonclick/" target="_blank" class="social-link" aria-label="Instagram">
+                            <span class="social-icon">📸</span> Instagram
+                        </a>
+                        <a href="https://www.linkedin.com/in/ronewa-masindi-70a91b2a0/" target="_blank" class="social-link" aria-label="LinkedIn">
+                            <span class="social-icon">🔗</span> LinkedIn
+                        </a>
+                        <a href="https://www.pexels.com/@ronewa-plamer-masindi-2154596575/" target="_blank" class="social-link" aria-label="Pexels">
+                            <span class="social-icon">📷</span> Pexels
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-quick-links">
+                    <h4 class="footer-subtitle">Quick Links</h4>
+                    <div class="quick-links">
+                        <button class="footer-link" data-section="home">Home</button>
+                        <button class="footer-link" data-section="gallery">Gallery</button>
+                        <button class="footer-link" data-section="about">About</button>
+                        <button class="footer-link" data-section="contact">Contact</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear">2025</span> Ronewa Masindi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Smooth scroll
+            const navButtons = document.querySelectorAll('.nav-link, .footer-link');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        navLinks.classList.remove('active');
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // View Gallery button
+            document.getElementById('viewGalleryBtn').addEventListener('click', () => {
+                document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Slider
+            let currentSlideIndex = 0;
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            function showNextSlide() {
+                slides[currentSlideIndex].classList.remove('active');
+                currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+                slides[currentSlideIndex].classList.add('active');
+            }
+            setInterval(showNextSlide, 5000);
+
+            // Gallery data
+            const galleryData = [
+                {
+                    id: 1,
+                    src: "https://images.pexels.com/photos/33307065/pexels-photo-33307065.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Sunset Serenity",
+                    category: "Nature"
+                },
+                {
+                    id: 2,
+                    src: "https://images.pexels.com/photos/5643855/pexels-photo-5643855.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Pumpkin Season",
+                    category: "Autumn"
+                },
+                {
+                    id: 3,
+                    src: "https://images.pexels.com/photos/34078482/pexels-photo-34078482.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Library Moments",
+                    category: "Portrait"
+                },
+                {
+                    id: 4,
+                    src: "https://images.pexels.com/photos/25956890/pexels-photo-25956890.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Mount Rainier",
+                    category: "Landscape"
+                },
+                {
+                    id: 5,
+                    src: "https://images.pexels.com/photos/33322264/pexels-photo-33322264.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Black & White Essence",
+                    category: "Portrait"
+                },
+                {
+                    id: 6,
+                    src: "https://images.pexels.com/photos/34078494/pexels-photo-34078494.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "North Point Adventure",
+                    category: "Travel"
+                },
+                {
+                    id: 7,
+                    src: "https://images.pexels.com/photos/33308499/pexels-photo-33308499.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Grand Lobby Bloom",
+                    category: "Flower"
+                },
+                {
+                    id: 8,
+                    src: "https://images.pexels.com/photos/33308495/pexels-photo-33308495.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Newbury Street",
+                    category: "Urban"
+                },
+                {
+                    id: 9,
+                    src: "https://images.pexels.com/photos/33340572/pexels-photo-33340572.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                    title: "Into the stillness",
+                    category: "Nature"
+                }
+            ];
+
+            // Populate gallery
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryData.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'gallery-item';
+                el.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}">
+                    <div class="gallery-info">
+                        <h3 class="gallery-title">${item.title}</h3>
+                        <p class="gallery-category">${item.category}</p>
+                    </div>
+                `;
+                galleryGrid.appendChild(el);
+            });
+
+            // Populate scrapbook preview (first 3)
+            const scrapbookGrid = document.getElementById('scrapbookPreviewGrid');
+            galleryData.slice(0, 3).forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'scrapbook-item';
+                el.innerHTML = `
+                    <div class="tape"></div>
+                    <img src="${item.src}" alt="${item.title}">
+                    <p class="caption">${item.title}</p>
+                `;
+                scrapbookGrid.appendChild(el);
+            });
+
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            contactForm?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                contactForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                    contactForm.classList.remove('hidden');
+                    contactForm.reset();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
